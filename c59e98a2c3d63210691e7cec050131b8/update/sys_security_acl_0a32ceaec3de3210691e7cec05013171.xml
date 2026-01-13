@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>true</advanced>
+        <applies_to/>
+        <condition/>
+        <decision_type>allow</decision_type>
+        <description/>
+        <local_or_existing>Local</local_or_existing>
+        <name>x_1862242_employee_onboard_request_table</name>
+        <operation display_value="create">create</operation>
+        <script><![CDATA[true;]]></script>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-10 17:21:29</sys_created_on>
+        <sys_id>0a32ceaec3de3210691e7cec05013171</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1862242_employee_onboard_request_table</sys_name>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_update_name>sys_security_acl_0a32ceaec3de3210691e7cec05013171</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 17:21:29</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>0a32ceaec3de3210691e7cec05013171</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-10 17:21:25</sys_created_on>
+        <sys_id>0f630e26c3127210691e7cec05013140</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 17:21:25</sys_updated_on>
+        <table>sys_security_acl</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

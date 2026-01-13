@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $timeout) {
+    var c = this;
+
+    // Wait for the DOM to be ready
+    $timeout(function() {
+        if (Highcharts) {
+            // Render Donut Chart
+            Highcharts.chart('deptDonut', {
+                chart: { type: 'pie' },
+                title: { text: 'Onboarding Department' },
+                plotOptions: {
+                    pie: {
+                        innerSize: '60%', // This creates the donut hole
+                        dataLabels: { enabled: true, format: '{point.name}: {point.y}' }
+                    }
+                },
+                series: [{ name: 'Requests', data: c.data.deptChart }]
+            });
+
+            // Render Bar Chart
+            Highcharts.chart('statusBar', {
+                chart: { type: 'column' },
+                title: { text: 'Onboarding Status' },
+                xAxis: { type: 'category' },
+                yAxis: { title: { text: 'Number of Requests' } },
+                series: [{ 
+                    name: 'Status', 
+                    data: c.data.statusChart,
+                    colorByPoint: true // Gives each bar a different color like your image
+                }]
+            });
+        }
+    });
+
+    c.selectRecord = function(record) {
+        c.selectedRecord = record;
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>onboard_metrics</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Onboard Metrics</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.requests = [];
+    data.deptChart = [];
+    data.statusChart = [];
+    
+    var gr = new GlideRecord('x_1862242_employee_onboard_request_table');
+    gr.orderByDesc('sys_created_on');
+    gr.query();
+    
+    var deptCounts = {};
+    var statusCounts = {};
+
+    while (gr.next()) {
+        var dept = gr.getDisplayValue('department') || '(empty)';
+        var status = gr.getDisplayValue('onboarding_status') || 'Unknown';
+        
+        data.requests.push({
+            sys_id: gr.getUniqueValue(),
+            first_name: gr.getValue('first_name'),
+            last_name: gr.getValue('last_name'),
+            department: dept,
+            status: status
+        });
+
+        // Count for charts
+        deptCounts[dept] = (deptCounts[dept] || 0) + 1;
+        statusCounts[status] = (statusCounts[status] || 0) + 1;
+    }
+
+    // Convert objects to Highcharts-friendly arrays
+    for (var d in deptCounts) { data.deptChart.push({name: d, y: deptCounts[d]}); }
+    for (var s in statusCounts) { data.statusChart.push({name: s, y: statusCounts[s]}); }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 10:36:04</sys_created_on>
+        <sys_id>09d93e47c35af210691e7cec05013110</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Onboard Metrics</sys_name>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_update_name>sp_widget_09d93e47c35af210691e7cec05013110</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 11:14:52</sys_updated_on>
+        <template><![CDATA[<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-body">
+          <div id="deptDonut" style="width:100%; height:300px;"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="panel panel-default">
+        <div class="panel-body">
+          <div id="statusBar" style="width:100%; height:300px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading">Onboarding Requests List</div>
+    <div class="list-group">
+      <a href="javascript:void(0)" class="list-group-item" 
+         ng-repeat="req in data.requests" 
+         ng-click="c.selectRecord(req)">
+        <h4 class="list-group-item-heading">{{req.first_name}} {{req.last_name}}</h4>
+        <p class="list-group-item-text">{{req.department}} | {{req.status}}</p>
+      </a>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

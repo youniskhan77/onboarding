@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $timeout, $uibModal) {
+    var c = this;
+    c.activeTab = 'requests';
+    c.form = {};
+    var myChart;
+
+    // Greeting logic
+    var now = new Date();
+    var hours = now.getHours();
+    if (hours < 12) c.greeting = "Good Morning";
+    else if (hours < 17) c.greeting = "Good Afternoon";
+    else c.greeting = "Good Evening";
+
+    c.displayDate = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'long' });
+
+    // Scenario: Open Detail Modal
+    c.openDetails = function(req) {
+        $scope.selectedReq = req;
+        c.modalInstance = $uibModal.open({
+            templateUrl: 'detailsModal',
+            scope: $scope,
+            size: 'md'
+        });
+    };
+
+    $scope.closeModal = function() {
+        c.modalInstance.close();
+    };
+
+    c.setTab = function(tabName) {
+        c.activeTab = tabName;
+        if (tabName === 'requests') {
+            c.server.update().then(function() {
+                initChart();
+            });
+        }
+    };
+
+    function initChart() {
+        $timeout(function() {
+            var canvas = document.getElementById('deptChart');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var deptLabels = Object.keys(c.data.deptCounts);
+            var deptData = Object.values(c.data.deptCounts);
+            if (myChart) myChart.destroy();
+            myChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: deptLabels,
+                    datasets: [{
+                        data: deptData,
+                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#94a3b8'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    cutout: '75%',
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }, 300);
+    }
+
+    c.submit = function() {
+        c.server.get({action: 'submit', formPayload: c.form}).then(function(r) {
+            if (r.data.status === 'success') {
+                c.success = true;
+                c.form = {};
+                $timeout(function() { c.setTab('requests'); c.success = false; }, 1500);
+            } else {
+                c.error = true;
+            }
+        });
+    };
+
+    initChart();
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$blue-main: #3b82f6;
+$green-success: #10b981;
+$gold-accent: #f59e0b;
+
+/* Full Width Layout Fix */
+.onboard-wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 260px;
+  background-color: $blue-main;
+  color: white;
+  padding: 30px 20px;
+  flex-shrink: 0;
+  
+  .sidebar-logo {
+    display: flex; align-items: center; margin-bottom: 50px;
+    .logo-box {
+      background: $gold-accent; color: white; width: 35px; height: 35px;
+      border-radius: 8px; text-align: center; line-height: 35px; font-weight: bold; margin-right: 12px;
+    }
+    .brand-name { font-size: 20px; font-weight: 700; }
+  }
+
+  .nav-item {
+    padding: 12px 15px; margin-bottom: 10px; border-radius: 10px; cursor: pointer; color: #dbeafe;
+    &amp;:hover, &amp;.active { 
+      background: rgba(255,255,255,0.15); 
+      color: white; 
+      box-shadow: inset 4px 0 0 $gold-accent;
+    }
+  }
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 40px;
+  h1 { color: $blue-main; font-weight: 800; margin-bottom: 5px; }
+
+  .dashboard-grid {
+    display: grid; grid-template-columns: 1fr 350px; gap: 25px; margin-bottom: 30px;
+  }
+
+  .stat-card {
+    padding: 30px; border-radius: 20px; background: white; 
+    border-left: 5px solid $blue-main;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    &amp;.accent-card { border-left-color: $gold-accent; }
+    h2 { font-size: 42px; margin-top: 10px; color: #1e293b; }
+  }
+
+  .chart-card {
+    background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    .chart-container { position: relative; height: 200px; width: 100%; }
+  }
+
+  .table-card {
+    background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    .custom-table {
+      th { color: #64748b; font-weight: 600; border-bottom: 2px solid #f1f5f9; text-transform: uppercase; font-size: 11px; }
+      td { vertical-align: middle; border-bottom: 1px solid #f1f5f9; padding: 15px 10px; }
+    }
+  }
+
+  .clickable-row:hover { background-color: #f1f5f9; cursor: pointer; }
+
+  /* Utility Classes */
+  .status-pill { background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .status-rejected { background: #fee2e2; color: #991b1b; }
+  .equipment-tag { background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 4px; font-size: 11px; text-transform: capitalize; }
+  .accent-hr { border-top: 3px solid $gold-accent; width: 60px; margin: 10px 0 25px 0; opacity: 1; }
+}
+
+/* Hide Service Portal Default Header */
+header, .sp-header-root, .nav-wrapper {
+  display: none !important;
+}
+
+.fade-in { animation: fadeIn 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>onboard_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>onboard widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.managers = [];
+    data.requests = [];
+    data.deptCounts = {};
+    data.pendingCount = 0;
+
+    // 1. Fetch Managers for dropdown
+    var mgrGR = new GlideRecord('sys_user');
+    mgrGR.addActiveQuery();
+    mgrGR.setLimit(50);
+    mgrGR.query();
+    while (mgrGR.next()) {
+        data.managers.push({ sys_id: mgrGR.getUniqueValue(), name: mgrGR.getDisplayValue() });
+    }
+
+    // 2. Fetch Onboarding Records
+    var reqGR = new GlideRecord('x_1862242_employee_onboard_request_table');
+    reqGR.orderByDesc('sys_created_on');
+    reqGR.query();
+    
+    while (reqGR.next()) {
+        var status = reqGR.getDisplayValue('onboarding_status') || reqGR.getDisplayValue('state') || 'New';
+        var dept = reqGR.getDisplayValue('department') || 'Other';
+        var reqID = reqGR.getUniqueValue();
+        
+        // SCENARIO: Get "Reason" from the Approval record
+        var reasonText = "";
+        if (status === 'Closed Incompleted') {
+            // Find the rejection record for this specific onboarding request
+            var appGR = new GlideRecord('sysapproval_approver');
+            appGR.addQuery('document_id', reqID); // Link to onboarding request
+            appGR.addQuery('state', 'rejected'); // Specifically look for rejection
+            appGR.orderByDesc('sys_updated_on'); // Get the most recent rejection
+            appGR.query();
+            
+            if (appGR.next()) {
+                // Get value from the field you labeled "Reason"
+                // Note: If 'reason' doesn't work, try 'u_reason' based on your dictionary
+                reasonText = appGR.getValue('reason') || appGR.getValue('u_reason') || appGR.comments.getJournalEntry(1);
+            }
+        }
+
+        data.requests.push({
+            first_name: reqGR.getValue('first_name'),
+            last_name: reqGR.getValue('last_name'),
+            email: reqGR.getValue('email'),
+            department: dept,
+            role_title: reqGR.getValue('role_title'),
+            equipment: reqGR.getDisplayValue('equipment'),
+            manager_name: reqGR.getDisplayValue('manager_user'),
+            status: status,
+            rejection_reason: reasonText // Sent to the Detail Modal
+        });
+
+        if (status === 'Open' || status === 'New' || status === 'Pending Approval') {
+            data.pendingCount++;
+        }
+
+        if (!data.deptCounts[dept]) data.deptCounts[dept] = 0;
+        data.deptCounts[dept]++;
+    }
+
+    // 3. Handle Form Submission
+    if (input && input.action === 'submit') {
+        var newReq = new GlideRecord('x_1862242_employee_onboard_request_table');
+        newReq.initialize();
+        for (var key in input.formPayload) {
+            newReq.setValue(key, input.formPayload[key]);
+        }
+        var result = newReq.insert();
+        data.status = result ? 'success' : 'error';
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-10 15:29:12</sys_created_on>
+        <sys_id>9fb9ade6c39e3210691e7cec05013192</sys_id>
+        <sys_mod_count>59</sys_mod_count>
+        <sys_name>onboard widget</sys_name>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_update_name>sp_widget_9fb9ade6c39e3210691e7cec05013192</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-13 10:47:41</sys_updated_on>
+        <template><![CDATA[<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="onboard-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box">ON</div>
+      <span class="brand-name">Onboarding</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item" ng-class="{'active': c.activeTab == 'requests'}" ng-click="c.setTab('requests')">
+        <i class="fa fa-th-large"></i> Dashboard
+      </div>
+      <div class="nav-item" ng-class="{'active': c.activeTab == 'form'}" ng-click="c.setTab('form')">
+        <i class="fa fa-wpforms"></i> Onboarding Form
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div ng-if="c.activeTab == 'requests'" class="fade-in">
+      <div class="view-header d-flex justify-content-between align-items-center">
+        <div>
+          <h1>{{c.greeting}}, Admin</h1>
+          <p class="text-muted">Welcome to your onboarding management system</p>
+        </div>
+        <div class="text-right text-muted font-bold">{{c.displayDate}}</div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="stats-container">
+          <div class="stat-card">
+            <small>Total Requests</small>
+            <h2>{{data.requests.length}}</h2>
+          </div>
+          <div class="stat-card accent-card">
+            <small>Pending Tasks</small>
+            <h2>{{data.pendingCount}}</h2>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h4>Department Distribution</h4>
+          <div class="chart-container">
+            <canvas id="deptChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h3 class="table-title">Onboard Requests</h3>
+        <div class="table-responsive">
+          <table class="table custom-table">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Role Title</th>
+                <th>Equipment</th>
+                <th>Manager</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="req in data.requests" ng-click="c.openDetails(req)" class="clickable-row">
+                <td class="font-bold">{{req.first_name}} {{req.last_name}}</td>
+                <td class="text-muted small">{{req.email}}</td>
+                <td>{{req.department}}</td>
+                <td>{{req.role_title}}</td>
+                <td><span class="equipment-tag">{{req.equipment}}</span></td>
+                <td>{{req.manager_name}}</td>
+                <td><span class="status-pill" ng-class="{'status-rejected': req.status == 'Closed Incompleted'}">{{req.status}}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div ng-if="c.activeTab == 'form'" class="fade-in">
+      <div class="view-header">
+        <h1>Employee Onboarding Request</h1>
+        <hr class="accent-hr">
+      </div>
+      <div class="form-card">
+        <form class="form-horizontal" ng-submit="c.submit()">
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>First Name</label>
+              <input class="form-control" ng-model="c.form.first_name" required>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Last Name</label>
+              <input class="form-control" ng-model="c.form.last_name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" ng-model="c.form.email" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>Department</label>
+              <select class="form-control" ng-model="c.form.department" required>
+                <option value="">-- Select --</option>
+                <option value="IT">IT</option>
+                <option value="Finance">Finance</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Role Title</label>
+              <input class="form-control" ng-model="c.form.role_title" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <label>Start Date</label>
+              <input type="date" class="form-control" ng-model="c.form.start_date" required>
+            </div>
+            <div class="col-md-6 form-group">
+              <label>Manager</label>
+              <select class="form-control" ng-model="c.form.manager_user" 
+                      ng-options="manager.sys_id as manager.name for manager in data.managers" required>
+                <option value="">-- Select a Manager --</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Equipment</label>
+            <select class="form-control" ng-model="c.form.equipment" required>
+              <option value="">-- Select --</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Desktop">Desktop</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
+          <button class="btn btn-submit" type="submit">Submit Onboarding Request</button>
+          <div class="alert alert-success mt-3" ng-if="c.success">✅ Submitted successfully!</div>
+          <div class="alert alert-danger mt-3" ng-if="c.error">❌ Submission failed.</div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="text/ng-template" id="detailsModal">
+  <div class="modal-header" style="background-color: #3b82f6; color: white;">
+    <h3 class="modal-title" style="margin:0">Request Details</h3>
+  </div>
+  <div class="modal-body" style="padding: 25px;">
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Employee:</strong> {{selectedReq.first_name}} {{selectedReq.last_name}}</p>
+        <p><strong>Department:</strong> {{selectedReq.department}}</p>
+        <p><strong>Email:</strong> {{selectedReq.email}}</p>
+      </div>
+      <div class="col-md-6">
+        <p><strong>Status:</strong> <span class="status-pill">{{selectedReq.status}}</span></p>
+        <p><strong>Manager:</strong> {{selectedReq.manager_name}}</p>
+        <p><strong>Equipment:</strong> {{selectedReq.equipment}}</p>
+      </div>
+    </div>
+    
+    <div ng-if="selectedReq.status == 'Closed Incompleted'" 
+         style="margin-top: 20px; padding: 15px; background-color: #fff1f2; border-left: 5px solid #ef4444; border-radius: 4px;">
+      <h4 style="color: #b91c1c; margin-top: 0; font-size: 14px;">REJECTION REASON (FROM ACTIVITY STREAM)</h4>
+      <p style="color: #7f1d1d; margin-bottom: 0; font-style: italic;">"{{selectedReq.rejection_reason || 'No specific comment provided by manager.'}}"</p>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-primary" ng-click="closeModal()">Close</button>
+  </div>
+</script>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="role_title" label="Role Title" language="en" table="x_1862242_employee_onboard_request_table">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>role_title</element>
+            <help/>
+            <hint/>
+            <label>Role Title</label>
+            <language>en</language>
+            <name>x_1862242_employee_onboard_request_table</name>
+            <plural>Role Titles</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-01-10 10:09:30</sys_created_on>
+            <sys_id>4490ac62c35a3210691e7cec05013189</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Role Title</sys_name>
+            <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+            <sys_update_name>sys_documentation_x_1862242_employee_onboard_request_table_role_title_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-01-10 10:09:30</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

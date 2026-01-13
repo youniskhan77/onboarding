@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.selectedRecord = null;
+
+  c.selectRecord = function(record) {
+    // This maps the list data into the form object
+    c.selectedRecord = {
+      name: record.first_name + " " + record.last_name,
+      email: record.email,
+      department: record.department,
+      status: record.status,
+      equipment: record.equipment
+    };
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>onboard_record</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Onboard_record</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.requests = [];
+  
+  var gr = new GlideRecord('x_1862242_employee_onboard_request_table');
+  
+  // FIX: ServiceNow uses orderByDesc(), not addOrderByDesc()
+  gr.orderByDesc('sys_created_on'); 
+  gr.setLimit(20); 
+  gr.query();
+  
+  while (gr.next()) {
+    data.requests.push({
+      sys_id: gr.getUniqueValue(),
+      first_name: gr.getValue('first_name'),
+      last_name: gr.getValue('last_name'),
+      email: gr.getValue('email'),
+      department: gr.getDisplayValue('department'),
+      start_date: gr.getValue('start_date'),
+      status: gr.getDisplayValue('onboarding_status'),
+      equipment: gr.getValue('equipment')
+    });
+  }
+
+  // Log to check if any records were actually found in the background
+  gs.info("ONBOARD WIDGET DEBUG: Found " + data.requests.length + " records.");
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 10:19:56</sys_created_on>
+        <sys_id>24267ac3c35af210691e7cec05013164</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Onboard_record</sys_name>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_update_name>sp_widget_24267ac3c35af210691e7cec05013164</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 10:32:00</sys_updated_on>
+        <template><![CDATA[<div class="panel panel-default">
+  <div class="panel-heading">Onboarding Requests</div>
+  
+  <div class="list-group">
+    <a href="javascript:void(0)" 
+       class="list-group-item" 
+       ng-repeat="req in data.requests" 
+       ng-if="req.first_name"
+       ng-click="c.selectRecord(req)">
+      
+      <h4 class="list-group-item-heading">{{req.first_name}} {{req.last_name}}</h4>
+      <p class="list-group-item-text">
+        <b>Status:</b> {{req.status}} | <b>Date:</b> {{req.start_date}}
+      </p>
+    </a>
+  </div>
+
+  <div ng-if="c.selectedRecord" class="panel-body border-top">
+    <hr>
+    <h3>Request Details</h3>
+    <div class="form-horizontal">
+      <div class="form-group">
+        <label class="col-sm-3 control-label">Full Name</label>
+        <div class="col-sm-9">
+          <input class="form-control" ng-value="c.selectedRecord.name" readonly>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="col-sm-3 control-label">Email</label>
+        <div class="col-sm-9">
+          <input class="form-control" ng-value="c.selectedRecord.email" readonly>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="col-sm-3 control-label">Department</label>
+        <div class="col-sm-9">
+          <input class="form-control" ng-value="c.selectedRecord.department" readonly>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-sm-3 control-label">Equipment</label>
+        <div class="col-sm-9">
+          <input class="form-control" ng-value="c.selectedRecord.equipment" readonly>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" ng-click="c.selectedRecord = null">Close Details</button>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>
