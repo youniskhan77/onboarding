@@ -7,16 +7,21 @@
     c.form = {};
     var myChart;
 
-    // Greeting logic
+    // --- GREETING LOGIC ---
     var now = new Date();
     var hours = now.getHours();
     if (hours < 12) c.greeting = "Good Morning";
     else if (hours < 17) c.greeting = "Good Afternoon";
     else c.greeting = "Good Evening";
 
-    c.displayDate = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'long' });
+    c.displayDate = now.toLocaleDateString('en-GB', { 
+        day: '2-digit', 
+        month: 'short', 
+        year: 'numeric', 
+        weekday: 'long' 
+    });
 
-    // Scenario: Open Detail Modal
+    // --- MODAL LOGIC ---
     c.openDetails = function(req) {
         $scope.selectedReq = req;
         c.modalInstance = $uibModal.open({
@@ -27,57 +32,84 @@
     };
 
     $scope.closeModal = function() {
-        c.modalInstance.close();
+        if (c.modalInstance) {
+            c.modalInstance.close();
+        }
     };
 
+    // --- NAVIGATION & TAB LOGIC ---
     c.setTab = function(tabName) {
         c.activeTab = tabName;
         if (tabName === 'requests') {
+            // When returning to dashboard, update data to refresh both the 
+            // Department Chart and the Equipment Metrics list
             c.server.update().then(function() {
                 initChart();
             });
         }
     };
 
+    // --- CHART LOGIC ---
     function initChart() {
         $timeout(function() {
             var canvas = document.getElementById('deptChart');
             if (!canvas) return;
+            
             var ctx = canvas.getContext('2d');
             var deptLabels = Object.keys(c.data.deptCounts);
             var deptData = Object.values(c.data.deptCounts);
+            
             if (myChart) myChart.destroy();
+            
             myChart = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: deptLabels,
                     datasets: [{
                         data: deptData,
-                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#94a3b8'],
+                        // Colors matching the professional theme
+                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#94a3b8', '#8b5cf6'],
                         borderWidth: 0
                     }]
                 },
                 options: {
                     cutout: '75%',
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } }
+                    plugins: { 
+                        legend: { 
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        } 
+                    }
                 }
             });
         }, 300);
     }
 
+    // --- FORM SUBMISSION ---
     c.submit = function() {
         c.server.get({action: 'submit', formPayload: c.form}).then(function(r) {
             if (r.data.status === 'success') {
                 c.success = true;
-                c.form = {};
-                $timeout(function() { c.setTab('requests'); c.success = false; }, 1500);
+                c.error = false;
+                c.form = {}; 
+                
+                // Redirect to dashboard so the user sees the updated metrics
+                $timeout(function() { 
+                    c.setTab('requests'); 
+                    c.success = false; 
+                }, 1500);
             } else {
                 c.error = true;
+                c.success = false;
             }
         });
     };
 
+    // Initial load
     initChart();
 };]]></client_script>
         <controller_as>c</controller_as>
@@ -128,31 +160,70 @@ $gold-accent: #f59e0b;
   h1 { color: $blue-main; font-weight: 800; margin-bottom: 5px; }
 
   .dashboard-grid {
-    display: grid; grid-template-columns: 1fr 350px; gap: 25px; margin-bottom: 30px;
+    display: grid; 
+    grid-template-columns: 1fr 350px; 
+    gap: 25px; 
+    margin-bottom: 30px;
+  }
+
+  /* Container for the three metric cards */
+  .stats-container {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
   }
 
   .stat-card {
-    padding: 30px; border-radius: 20px; background: white; 
+    flex: 1;
+    padding: 25px;
+    border-radius: 20px;
+    background: white; 
     border-left: 5px solid $blue-main;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    
     &amp;.accent-card { border-left-color: $gold-accent; }
-    h2 { font-size: 42px; margin-top: 10px; color: #1e293b; }
+    
+    h2 { font-size: 36px; margin-top: 10px; color: #1e293b; font-weight: 700; }
+    small { text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; color: #64748b; }
+  }
+
+  /* Specific Styling for the New Dept Metrics Card */
+  .dept-metrics-card {
+    border-left-color: #94a3b8; // Neutral slate color for diversity
+    
+    .dept-list-wrapper {
+      margin-top: 10px;
+      max-height: 120px;
+      overflow-y: auto;
+      
+      /* Hide scrollbar for clean look but keep functionality */
+      &amp;::-webkit-scrollbar { width: 4px; }
+      &amp;::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    }
+
+    .dept-list-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      &amp;:last-child { border-bottom: none; }
+    }
   }
 
   .chart-card {
     background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
     .chart-container { position: relative; height: 200px; width: 100%; }
+    h4 { color: #1e293b; font-weight: 700; margin-bottom: 15px; }
   }
 
   .table-card {
     background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    .table-title { color: #1e293b; font-weight: 700; margin-bottom: 20px; }
     .custom-table {
       th { color: #64748b; font-weight: 600; border-bottom: 2px solid #f1f5f9; text-transform: uppercase; font-size: 11px; }
       td { vertical-align: middle; border-bottom: 1px solid #f1f5f9; padding: 15px 10px; }
     }
   }
 
-  .clickable-row:hover { background-color: #f1f5f9; cursor: pointer; }
+  .clickable-row:hover { background-color: #f8fafc; cursor: pointer; }
 
   /* Utility Classes */
   .status-pill { background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
@@ -184,8 +255,12 @@ header, .sp-header-root, .nav-wrapper {
         <script><![CDATA[(function() {
     data.managers = [];
     data.requests = [];
-    data.deptCounts = {};
+    data.deptCounts = {};  // Used for Chart.js
+    data.equipMetrics = []; // NEW: Used for the Equipment metrics list card
     data.pendingCount = 0;
+    
+    // Internal object to track equipment tallies before converting to array
+    var equipMap = {};
 
     // 1. Fetch Managers for dropdown
     var mgrGR = new GlideRecord('sys_user');
@@ -201,49 +276,71 @@ header, .sp-header-root, .nav-wrapper {
     reqGR.orderByDesc('sys_created_on');
     reqGR.query();
     
+    
+
     while (reqGR.next()) {
         var status = reqGR.getDisplayValue('onboarding_status') || reqGR.getDisplayValue('state') || 'New';
         var dept = reqGR.getDisplayValue('department') || 'Other';
+        var equipment = reqGR.getDisplayValue('equipment') || 'None';
         var reqID = reqGR.getUniqueValue();
         
-        // SCENARIO: Get "Reason" from the Approval record
+        // --- REJECTION REASON LOGIC ---
         var reasonText = "";
         if (status === 'Closed Incompleted') {
-            // Find the rejection record for this specific onboarding request
             var appGR = new GlideRecord('sysapproval_approver');
-            appGR.addQuery('document_id', reqID); // Link to onboarding request
-            appGR.addQuery('state', 'rejected'); // Specifically look for rejection
-            appGR.orderByDesc('sys_updated_on'); // Get the most recent rejection
+            appGR.addQuery('document_id', reqID);
+            appGR.addQuery('state', 'rejected');
+            appGR.orderByDesc('sys_updated_on');
             appGR.query();
             
             if (appGR.next()) {
-                // Get value from the field you labeled "Reason"
-                // Note: If 'reason' doesn't work, try 'u_reason' based on your dictionary
                 reasonText = appGR.getValue('reason') || appGR.getValue('u_reason') || appGR.comments.getJournalEntry(1);
             }
         }
 
+        // --- DATA OBJECT FOR TABLE & MODAL ---
         data.requests.push({
             first_name: reqGR.getValue('first_name'),
             last_name: reqGR.getValue('last_name'),
             email: reqGR.getValue('email'),
             department: dept,
             role_title: reqGR.getValue('role_title'),
-            equipment: reqGR.getDisplayValue('equipment'),
+            equipment: equipment,
             manager_name: reqGR.getDisplayValue('manager_user'),
             status: status,
-            rejection_reason: reasonText // Sent to the Detail Modal
+            rejection_reason: reasonText 
         });
 
+        // --- METRICS CALCULATION ---
+        
+        // Count Pending Tasks
         if (status === 'Open' || status === 'New' || status === 'Pending Approval') {
             data.pendingCount++;
         }
 
-        if (!data.deptCounts[dept]) data.deptCounts[dept] = 0;
+        // Count Departments (for Chart)
+        if (!data.deptCounts[dept]) {
+            data.deptCounts[dept] = 0;
+        }
         data.deptCounts[dept]++;
+
+        // Count Equipment (for List Card)
+        if (!equipMap[equipment]) {
+            equipMap[equipment] = 0;
+        }
+        equipMap[equipment]++;
     }
 
-    // 3. Handle Form Submission
+    // 3. CONVERT EQUIPMENT MAP TO ARRAY
+    // This allows ng-repeat="item in data.equipMetrics" in your HTML
+    for (var e in equipMap) {
+        data.equipMetrics.push({
+            label: e,
+            count: equipMap[e]
+        });
+    }
+
+    // 4. Handle Form Submission
     if (input && input.action === 'submit') {
         var newReq = new GlideRecord('x_1862242_employee_onboard_request_table');
         newReq.initialize();
@@ -259,14 +356,14 @@ header, .sp-header-root, .nav-wrapper {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-01-10 15:29:12</sys_created_on>
         <sys_id>9fb9ade6c39e3210691e7cec05013192</sys_id>
-        <sys_mod_count>59</sys_mod_count>
+        <sys_mod_count>63</sys_mod_count>
         <sys_name>onboard widget</sys_name>
         <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
         <sys_policy/>
         <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
         <sys_update_name>sp_widget_9fb9ade6c39e3210691e7cec05013192</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-01-13 10:47:41</sys_updated_on>
+        <sys_updated_on>2026-01-14 05:55:09</sys_updated_on>
         <template><![CDATA[<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <div class="onboard-wrapper">
@@ -287,6 +384,7 @@ header, .sp-header-root, .nav-wrapper {
 
   <main class="main-content">
     <div ng-if="c.activeTab == 'requests'" class="fade-in">
+      
       <div class="view-header d-flex justify-content-between align-items-center">
         <div>
           <h1>{{c.greeting}}, Admin</h1>
@@ -297,10 +395,14 @@ header, .sp-header-root, .nav-wrapper {
 
       <div class="dashboard-grid">
         <div class="stats-container">
+          
+        
+
           <div class="stat-card">
             <small>Total Requests</small>
             <h2>{{data.requests.length}}</h2>
           </div>
+
           <div class="stat-card accent-card">
             <small>Pending Tasks</small>
             <h2>{{data.pendingCount}}</h2>
@@ -338,7 +440,11 @@ header, .sp-header-root, .nav-wrapper {
                 <td>{{req.role_title}}</td>
                 <td><span class="equipment-tag">{{req.equipment}}</span></td>
                 <td>{{req.manager_name}}</td>
-                <td><span class="status-pill" ng-class="{'status-rejected': req.status == 'Closed Incompleted'}">{{req.status}}</span></td>
+                <td>
+                  <span class="status-pill" ng-class="{'status-rejected': req.status == 'Closed Incompleted'}">
+                    {{req.status}}
+                  </span>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -433,8 +539,10 @@ header, .sp-header-root, .nav-wrapper {
     
     <div ng-if="selectedReq.status == 'Closed Incompleted'" 
          style="margin-top: 20px; padding: 15px; background-color: #fff1f2; border-left: 5px solid #ef4444; border-radius: 4px;">
-      <h4 style="color: #b91c1c; margin-top: 0; font-size: 14px;">REJECTION REASON (FROM ACTIVITY STREAM)</h4>
-      <p style="color: #7f1d1d; margin-bottom: 0; font-style: italic;">"{{selectedReq.rejection_reason || 'No specific comment provided by manager.'}}"</p>
+      <h4 style="color: #b91c1c; margin-top: 0; font-size: 14px;">REJECTION REASON</h4>
+      <p style="color: #7f1d1d; margin-bottom: 0; font-style: italic;">
+        "{{selectedReq.rejection_reason || 'No specific comment provided by manager.'}}"
+      </p>
     </div>
   </div>
   <div class="modal-footer">

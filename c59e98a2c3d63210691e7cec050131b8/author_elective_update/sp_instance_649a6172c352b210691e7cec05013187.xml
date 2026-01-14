@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">b78a2972c352b210691e7cec050131ee</sp_column>
+        <sp_widget display_value="onboard widget">9fb9ade6c39e3210691e7cec05013192</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 10:11:19</sys_created_on>
+        <sys_id>649a6172c352b210691e7cec05013187</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_update_name>sp_instance_649a6172c352b210691e7cec05013187</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 10:11:19</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters/>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=649a6172c352b210691e7cec05013187"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</application>
+        <file_path/>
+        <instance_id>7fa510a3ebe74e14e9bbfddacad0cdcb</instance_id>
+        <instance_name>dev281292</instance_name>
+        <name>sp_instance_649a6172c352b210691e7cec05013187</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance"><sp_instance action="INSERT_OR_UPDATE"><active>true</active><class_name/><color>default</color><css/><glyph/><id/><order>1</order><roles/><short_description/><size>md</size><sp_column display_value="1">b78a2972c352b210691e7cec050131ee</sp_column><sp_widget display_value="onboard widget">9fb9ade6c39e3210691e7cec05013192</sp_widget><sys_class_name>sp_instance</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-11 10:11:19</sys_created_on><sys_id>649a6172c352b210691e7cec05013187</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package><sys_policy/><sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope><sys_update_name>sp_instance_649a6172c352b210691e7cec05013187</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-11 10:11:19</sys_updated_on><title/><url/><widget_parameters/></sp_instance><sys_translated_text action="delete_multiple" query="documentkey=649a6172c352b210691e7cec05013187"/></record_update>]]></payload>
+        <payload_hash>-478403223</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>899e14eec31a3210691e7cec0501311b</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 10:11:19</sys_created_on>
+        <sys_id>289a6172c352b210691e7cec0501318a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19bac89ee1a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 10:11:19</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>2c9a61728e52b2104118f9c49f51a189</update_guid>
+        <update_guid_history>2c9a61728e52b2104118f9c49f51a189:-478403223</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">7c1afb43c39ef210691e7cec05013115</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 15:16:47</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>0b7977334ca4430088ff20f5e61c7f90</sys_id>
+        <sys_metadata>649a6172c352b210691e7cec05013187</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_scope_delete display_value="">16d0120d6b044d40884416b0ff92bd10</sys_scope_delete>
+        <sys_update_name>sp_instance_649a6172c352b210691e7cec05013187</sys_update_name>
+        <sys_update_version display_value="sp_instance_649a6172c352b210691e7cec05013187">289a6172c352b210691e7cec0501318a</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 15:16:47</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

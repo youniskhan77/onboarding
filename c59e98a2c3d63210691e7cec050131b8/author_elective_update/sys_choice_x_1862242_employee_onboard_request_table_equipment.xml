@@ -6,7 +6,6 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-01-10 10:17:28</sys_created_on>
-            <sys_id>3c62a426c35a3210691e7cec05013173</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>equipment</sys_name>
             <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
@@ -30,7 +29,6 @@
             <sys_created_on>2026-01-10 10:17:28</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>f462a426c35a3210691e7cec05013173</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-01-10 10:17:28</sys_updated_on>
@@ -50,7 +48,6 @@
             <sys_created_on>2026-01-10 10:17:28</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>b062a426c35a3210691e7cec05013179</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-01-10 10:17:28</sys_updated_on>
@@ -70,7 +67,6 @@
             <sys_created_on>2026-01-10 10:17:28</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>b862a426c35a3210691e7cec0501317e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-01-10 10:17:28</sys_updated_on>

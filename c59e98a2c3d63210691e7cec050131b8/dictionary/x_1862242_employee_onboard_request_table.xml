@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="f3fe1ceec31a3210691e7cec05013124" extends="task" label="Onboard Request Table" max_length="40" name="x_1862242_employee_onboard_request_table" type="collection">
+        <element label="Role Title" max_length="40" name="role_title" type="string"/>
+        <element choice="1" label="Onboarding Status" max_length="40" name="onboarding_status" read_only="true" reference_qual="null" reference_qual_condition="null" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Provision" sequence="2" value="provision"/>
+                <element inactive_on_update="false" label="Closed Incompleted" sequence="4" value="closed incompleted"/>
+                <element inactive_on_update="false" label="Approved" sequence="1" value="approved"/>
+                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="Pending Approval" sequence="0" value="pending approval"/>
+            </choice>
+        </element>
+        <element label="Start Date" max_length="40" name="start_date" type="glide_date"/>
+        <element choice="1" label="Equipment" max_length="40" name="equipment" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Desktop" sequence="1" value="desktop"/>
+                <element inactive_on_update="false" label="Both" sequence="2" value="both"/>
+                <element inactive_on_update="false" label="Laptop" sequence="0" value="laptop"/>
+            </choice>
+        </element>
+        <element display="true" label="Manager User" max_length="32" name="manager_user" reference="sys_user" type="reference"/>
+        <element choice="1" label="Department" max_length="40" name="department" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="IT" sequence="0" value="it"/>
+                <element inactive_on_update="false" label="Operation" sequence="2" value="operation"/>
+                <element inactive_on_update="false" label="Finance" sequence="1" value="finance"/>
+            </choice>
+        </element>
+        <element label="Last Name" max_length="40" name="last_name" type="string"/>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <element label="First Name" max_length="40" name="first_name" type="string"/>
+    </element>
+</database>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
+    <sp_column action="DELETE">
+        <class_name/>
+        <order>2</order>
+        <semantic_tag/>
+        <size>3</size>
+        <size_lg/>
+        <size_sm/>
+        <size_xs/>
+        <sp_row display_value="1">378a2972c352b210691e7cec050131eb</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 10:11:16</sys_created_on>
+        <sys_id>f78a2972c352b210691e7cec050131f1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>2</sys_name>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_update_name>sp_column_f78a2972c352b210691e7cec050131f1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 10:11:16</sys_updated_on>
+    </sp_column>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</application>
+        <file_path/>
+        <instance_id>7fa510a3ebe74e14e9bbfddacad0cdcb</instance_id>
+        <instance_name>dev281292</instance_name>
+        <name>sp_column_f78a2972c352b210691e7cec050131f1</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column"><sp_column action="INSERT_OR_UPDATE"><class_name/><order>2</order><semantic_tag/><size>3</size><size_lg/><size_sm/><size_xs/><sp_row display_value="1">378a2972c352b210691e7cec050131eb</sp_row><sys_class_name>sp_column</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-11 10:11:16</sys_created_on><sys_id>f78a2972c352b210691e7cec050131f1</sys_id><sys_mod_count>0</sys_mod_count><sys_name>2</sys_name><sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package><sys_policy/><sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope><sys_update_name>sp_column_f78a2972c352b210691e7cec050131f1</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-11 10:11:16</sys_updated_on></sp_column></record_update>]]></payload>
+        <payload_hash>-137799632</payload_hash>
+        <record_name>2</record_name>
+        <reverted_from/>
+        <source>899e14eec31a3210691e7cec0501311b</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-11 10:11:16</sys_created_on>
+        <sys_id>409a2db2c352b210691e7cec050131ad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19bac89e4ed0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-11 10:11:16</sys_updated_on>
+        <type>Column</type>
+        <update_guid>fb8a29725452b2104b35f8a27d20baf2</update_guid>
+        <update_guid_history>fb8a29725452b2104b35f8a27d20baf2:-137799632</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="2">442a7b83c39ef210691e7cec0501316c</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 15:17:00</sys_created_on>
+        <sys_db_object display_value="" name="sp_column">sp_column</sys_db_object>
+        <sys_id>492b9100f056400aa714263dd82bc4a4</sys_id>
+        <sys_metadata>f78a2972c352b210691e7cec050131f1</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>2</sys_name>
+        <sys_package display_value="Employee Onboarding Request System" source="x_1862242_employee">c59e98a2c3d63210691e7cec050131b8</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Employee Onboarding Request System">c59e98a2c3d63210691e7cec050131b8</sys_scope>
+        <sys_scope_delete display_value="">16d0120d6b044d40884416b0ff92bd10</sys_scope_delete>
+        <sys_update_name>sp_column_f78a2972c352b210691e7cec050131f1</sys_update_name>
+        <sys_update_version display_value="sp_column_f78a2972c352b210691e7cec050131f1">409a2db2c352b210691e7cec050131ad</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 15:17:00</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
